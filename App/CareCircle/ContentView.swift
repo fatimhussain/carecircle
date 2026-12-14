@@ -28,7 +28,7 @@ struct ContentView: View {
         do {
             return .success(try DoseSchedule.parse(text))
         } catch {
-            return .failure(error)   // `error` is a ScheduleParseError thanks to typed throws
+            return .failure(error)  // `error` is a ScheduleParseError thanks to typed throws
         }
     }
 }

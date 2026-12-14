@@ -1,0 +1,32 @@
+{
+  "configurations" : [
+    {
+      "id" : "C0BBB2A3-4F2A-45AC-AB37-13DD69EC7C5C",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testInteropMode" : "complete",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:CareCircle.xcodeproj",
+        "identifier" : "8D37FE2B30D01B5900C9778C",
+        "name" : "CareCircleUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:CareCircle.xcodeproj",
+        "identifier" : "8D37FE1F30D01B1D00C9778C",
+        "name" : "CareCircleTests"
+      }
+    }
+  ],
+  "version" : 1
+}
