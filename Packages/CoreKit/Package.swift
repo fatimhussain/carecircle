@@ -9,7 +9,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "CoreKit"),
-        .testTarget(name: "CoreKitTests", dependencies: ["CoreKit"])
+        .testTarget(name: "CoreKitTests", dependencies: ["CoreKit"]),
     ],
     swiftLanguageModes: [.v6]
 )

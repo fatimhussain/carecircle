@@ -14,13 +14,14 @@ extension DoseSchedule {
         // "twice daily at 8:00 and 20:00"
         let timesPerDay = /(once|twice|three times|four times|(\d+) times) (?:daily|a day|per day) at (.+)/
         if let match = input.wholeMatch(of: timesPerDay) {
-            let expected: Int = switch match.output.1 {
-            case "once": 1
-            case "twice": 2
-            case "three times": 3
-            case "four times": 4
-            default: Int(match.output.2 ?? "") ?? 0
-            }
+            let expected: Int =
+                switch match.output.1 {
+                case "once": 1
+                case "twice": 2
+                case "three times": 3
+                case "four times": 4
+                default: Int(match.output.2 ?? "") ?? 0
+                }
 
             var times: [DoseTime] = []
             for timeMatch in match.output.3.matches(of: /(\d{1,2}):(\d{2})/) {
@@ -44,14 +45,16 @@ extension DoseSchedule {
                 throw ScheduleParseError.invalidInterval(hours: interval)
             }
 
-            let start: DoseTime = if let hourText = match.output.2,
-                                     let minuteText = match.output.3,
-                                     let hour = Int(hourText),
-                                     let minute = Int(minuteText) {
-                try DoseTime(hour: hour, minute: minute)
-            } else {
-                .morning
-            }
+            let start: DoseTime =
+                if let hourText = match.output.2,
+                    let minuteText = match.output.3,
+                    let hour = Int(hourText),
+                    let minute = Int(minuteText)
+                {
+                    try DoseTime(hour: hour, minute: minute)
+                } else {
+                    .morning
+                }
 
             let times = (0..<(24 / interval)).map { step in
                 let minutes = (start.hour * 60 + start.minute + step * interval * 60) % (24 * 60)

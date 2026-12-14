@@ -1,0 +1,15 @@
+included:
+  - App
+  - Packages
+excluded:
+  - Packages/CoreKit/.build
+disabled_rules:
+  - trailing_comma        # swift-format decides commas
+  - opening_brace         # swift-format decides brace placement
+opt_in_rules:
+  - empty_count
+  - force_unwrapping
+  - closure_spacing
+line_length: 120
+identifier_name:
+  excluded: [id, i]
