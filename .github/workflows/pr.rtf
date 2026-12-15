@@ -1,0 +1,48 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2907
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 name: CI\
+\
+on:\
+  push:\
+  pull_request:\
+\
+concurrency:\
+  group: ci-$\{\{ github.ref \}\}\
+  cancel-in-progress: true\
+\
+jobs:\
+  lint:\
+    runs-on: xcode-27\
+    steps:\
+      - uses: actions/checkout@v4\
+      - name: Install SwiftLint\
+        run: brew install swiftlint\
+      - name: SwiftLint\
+        run: swiftlint --strict\
+      - name: swift-format\
+        run: xcrun swift-format lint --strict --recursive App Packages\
+\
+  test:\
+    runs-on: xcode-27\
+    needs: lint\
+    steps:\
+      - uses: actions/checkout@v4\
+      - name: Show Xcode and simulators\
+        run: |\
+          xcodebuild -version\
+          xcrun simctl list devices available | grep iPhone\
+      - name: CoreKit tests\
+        run: swift test --package-path Packages/CoreKit\
+      - name: App build and tests\
+        run: |\
+          xcodebuild test \\\
+            -project App/CareCircle.xcodeproj \\\
+            -scheme CareCircle \\\
+            -testPlan CareCircle \\\
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \\\
+            CODE_SIGNING_ALLOWED=NO}
