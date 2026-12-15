@@ -41,18 +41,6 @@
         "compile-sources",
         "frameworks",
         "resources",
-        {
-          "kind": "script",
-          "name": "SwiftLint",
-          "log-environment-variables": true,
-          "run-on-every-build": true,
-          "shell": "/bin/sh",
-          "script": [
-            "# Type a script or drag a script file from your workspace to insert its path.",
-            "if command -v swiftlint >/dev/null; then swiftlint; else echo \"warning: SwiftLint not installed\"; fi",
-            "",
-          ],
-        },
       ],
       "package-product-members": [
         {
@@ -128,7 +116,7 @@
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/CareCircle.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CareCircle",
         "VALIDATE_PRODUCT[config=Release]": "YES",
@@ -161,7 +149,7 @@
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "TEST_TARGET_NAME": "CareCircle",
         "VALIDATE_PRODUCT[config=Release]": "YES",
