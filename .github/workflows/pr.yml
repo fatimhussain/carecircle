@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SwiftLint
+        run: brew install swiftlint
+      - name: SwiftLint
+        run: swiftlint --strict
+      - name: swift-format
+        run: xcrun swift-format lint --strict --recursive App Packages
+
+  test:
+    runs-on: xcode-27
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep iPhone
+      - name: CoreKit tests
+        run: swift test --package-path Packages/CoreKit
+      - name: App build and tests
+        run: |
+          xcodebuild test \
+            -project App/CareCircle.xcodeproj \
+            -scheme CareCircle \
+            -testPlan CareCircle \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
+            CODE_SIGNING_ALLOWED=NO
